@@ -1,0 +1,48 @@
+# ACT-LAM default settings (paper Table 9). Values match the main 50k run.
+name: act_lam
+
+params:
+  feature_dim: 768       # DINOv2 patch feature dimension of f_t
+  spatial_size: 16       # 16 x 16 patches, P = 256
+  state_dim: 128         # dynamics state s_t
+  action_dim: 256        # latent action z_t, d_z
+
+  dynamics_adapter:      # A: f_t -> s_t
+    hidden_dim: 384
+    depth: 3             # residual MLP blocks
+
+  idm:                   # AQ-IDM, I_phi
+    hidden_dim: 384      # d_e
+    num_queries: 8       # M
+    num_heads: 8         # head dimension 48
+    transition_depth: 3  # local 3x3x3 transition blocks
+    query_mixer_layers: 2
+    temporal_mixer_layers: 2
+    temporal_context_radius: 1
+    dropout: 0.1
+
+  fdm:                   # AT-FDM, F_theta
+    hidden_dim: 384
+    depth: 4             # L action conditioning blocks
+    num_heads: 8
+    head_dim: 48
+    ffn_multiplier: 4
+    dropout: 0.1
+    attention_dropout: 0.1
+    gate_init: -1.0      # initial value of g^l
+    max_sequence_length: 64
+
+  decoder:               # fusion operator with anchor f_0
+    hidden_dim: 768
+    structure_depth: 2
+    fusion_layers: 2
+    num_heads: 8
+    dropout: 0.1
+
+  loss_weights:          # Eq. 11
+    rec: 2.0
+    grid: 0.05
+    act: 0.05
+    l2: 0.0001
+    sym: 0.001
+    var: 0.01

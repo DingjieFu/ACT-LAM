@@ -1,0 +1,39 @@
+# @package _global_
+# Qualitative evaluation: selected visual examples and transfer pairs.
+
+defaults:
+  - /evaluation/common
+  - _self_
+
+evaluation:
+  mode: qualitative
+  task: self_rollout
+
+qualitative:
+  visualization:
+    enabled: false
+    save_images: true
+    save_videos: true
+  selection:
+    strategy: sampled       # explicit | sampled | all
+    unit: folder            # window | folder | pair
+    items: []
+    count: 4
+    every_n: 1
+
+transfer:
+  pair_manifest: null
+  source:
+    dataset: ssv2
+    split: validation
+    selection:
+      strategy: sampled
+      unit: folder
+      count: 1
+  target:
+    dataset: ssv2
+    split: validation
+    selection:
+      strategy: sampled
+      unit: folder
+      count: 1

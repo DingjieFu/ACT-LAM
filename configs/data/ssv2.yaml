@@ -1,3 +1,4 @@
+# Standalone SSv2 data selection.
 
 defaults:
   - common
@@ -6,9 +7,10 @@ defaults:
 datasets:
   - name: ssv2
     root: ${paths.data_root}/ssv2
-    ratio: 1.0 
+    ratio: 1.0  # Relative sampling weight in a mixed DataLoader.
     frames_root: ${paths.data_root}/ssv2/frames
-    window_mode: uniform
+    window_mode: uniform  # One uniformly sampled window per video.
     train_sample_downsample_rate: 1
     val_sample_downsample_rate: 10
+    # Splits included when the folder-level manifest is finalized.
     manifest_splits: [train, validation, test]

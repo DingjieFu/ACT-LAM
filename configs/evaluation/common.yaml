@@ -1,0 +1,27 @@
+# @package _global_
+# Shared settings for all evaluation entrypoints.
+
+defaults:
+  - /base
+  # One dataset per evaluation. Override with data=<dataset_name> as needed.
+  - /data: ssv2
+  - _self_
+
+model:
+  checkpoint: null
+
+evaluation:
+  # Defaults are resolved under the source LAM run:
+  # <experiment_root>/<lam_run>/evaluation/<evaluation_run>.
+  output_root: ${paths.experiment_root}
+  output_dir: null
+  run_name: null
+  horizon: 16
+  # Formal evaluation default. Override explicitly with bf16/fp16 only for
+  # speed-oriented smoke tests or exploratory runs.
+  precision: fp32
+  seed: ${seed}
+
+data:
+  preparation:
+    mode: readonly

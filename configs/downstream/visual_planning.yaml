@@ -1,0 +1,71 @@
+# @package _global_
+
+defaults:
+  - /base
+  - common
+  - _self_
+
+task: visual_planning
+
+data:
+  name: robosuite
+  train_split: train
+  eval_split: validation
+  load_mode: lazy
+
+# Warm-up is an action-pair regression problem.  ``full`` uses every frame in
+# each trajectory (35 frames for the current VP2 RoboSuite conversion).  Set a
+# length to test a different context without changing the code.
+warmup:
+  window:
+    mode: full                 # full | random_contiguous | strided
+    length: null               # null = trajectory length
+    stride: null               # used by strided mode
+    windows_per_trajectory: 1
+  max_train_windows: null
+  max_eval_windows: null
+
+adapter:
+  hidden_dim: 256
+  # Optional checkpoint produced by scripts/downstream/fit_action_adapter.py.
+  init_from: null
+
+adaptation:
+  init_from: null
+  resume_from: null
+  window:
+    mode: random_contiguous   # Sample continuous windows from each trajectory.
+    length: 16                # Default matches the LAM pretraining context.
+    stride: null              # Only used by strided mode.
+    windows_per_trajectory: 1
+  # null means all windows from the configured train/validation split.
+  # Use an explicit positive value only for smoke tests or a bounded subset.
+  max_train_windows: null
+  max_eval_windows: null
+  max_steps: 3000
+  # batch_size is the per-GPU micro-batch. Set global_batch_size to request
+  # gradient accumulation without changing the optimizer-update semantics of
+  # max_steps. For example, 8 GPUs x 4 samples gives global batch 32 with 1
+  # accumulation step; 8 GPUs x 2 samples gives it with 2 steps.
+  batch_size: 4
+  global_batch_size: null
+  gradient_accumulation_steps: null
+  # Built-in losses are available for every LAM. Model-specific losses are
+  # accepted only when the loaded LAM exposes them.
+  loss_weights:
+    adapter_mse: 1.0
+    rollout_state_mse: 1.0
+  optimizer:
+    name: adamw
+    learning_rate: 1.0e-4
+    weight_decay: 1.0e-5
+  scheduler:
+    name: constant
+    warmup_steps: 0
+  wandb:
+    enabled: false
+    project: ACT-LAM
+    run_name: null
+  val_every_steps: 100
+  checkpoint_every_steps: 200
+  periodic_checkpoint_every_steps: 1000

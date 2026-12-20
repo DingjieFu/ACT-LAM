@@ -1,0 +1,43 @@
+diff --git a/vp2/scripts/configs/config.yaml b/vp2/scripts/configs/config.yaml
+index 4d6ab8a..ced337d 100644
+--- a/vp2/scripts/configs/config.yaml
++++ b/vp2/scripts/configs/config.yaml
+@@ -25,6 +25,8 @@ camera_names:
+ model_name: default
+ 
+ hydra:
++  run:
++    dir: ${oc.env:ACT_LAM_VP2_EXPERIMENT_ROOT,experiments/vp2}/${run_name}_${now:%Y%m%d-%H%M%S}
+   job:
+     config:
+       override_dirname:
+diff --git a/vp2/scripts/run_control.py b/vp2/scripts/run_control.py
+index c17550a..c7aaf52 100644
+--- a/vp2/scripts/run_control.py
++++ b/vp2/scripts/run_control.py
+@@ -1,9 +1,24 @@
+ # Run control using Visual Foresight.
++import os
++import tempfile
++
++
++def _configure_project_tmp():
++    """Keep VP2/robomimic temporary files on the mounted project volume."""
++    root = os.environ.get("ACT_LAM_TMP_ROOT", tempfile.gettempdir())
++    os.makedirs(root, exist_ok=True)
++    os.environ["TMPDIR"] = root
++    os.environ["TEMP"] = root
++    os.environ["TMP"] = root
++    tempfile.tempdir = root
++
++
++_configure_project_tmp()
++
+ import numpy as np
+ import h5py
+ import datetime
+ import csv
+-import os
+ import copy
+ import hydra
+ 

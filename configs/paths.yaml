@@ -1,5 +1,9 @@
+# External path roots. Override per machine with ACT_LAM_DATA_ROOT,
+# ACT_LAM_MODEL_ROOT, ACT_LAM_EXPERIMENT_ROOT and ACT_LAM_TOOLS_ROOT.
+# @package _global_
+
 paths:
-  data_root: ${oc.env:ACTLAM_DATA_ROOT,/root/dingjiefu/ACT_LAM/datasets}
-  model_root: ${oc.env:ACTLAM_MODEL_ROOT,/root/dingjiefu/ACT_LAM/models}
-  experiment_root: ${oc.env:ACTLAM_EXPERIMENT_ROOT,/root/dingjiefu/ACT_LAM/experiments/ACT_LAM}
-  tools_root: ${oc.env:ACTLAM_TOOLS_ROOT,/root/dingjiefu/ACT_LAM/tools}
+  data_root: ${oc.env:ACT_LAM_DATA_ROOT,datasets}
+  model_root: ${oc.env:ACT_LAM_MODEL_ROOT,models}
+  experiment_root: ${oc.env:ACT_LAM_EXPERIMENT_ROOT,experiments}
+  tools_root: ${oc.env:ACT_LAM_TOOLS_ROOT,tools}

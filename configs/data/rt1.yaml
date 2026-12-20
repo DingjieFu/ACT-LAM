@@ -1,3 +1,4 @@
+# Standalone RT-1 data selection.
 
 defaults:
   - common
@@ -5,16 +6,21 @@ defaults:
 
 preparation:
   workers: 1
+  # TFDS source split to extract. Validation is derived from train episodes at
+  # finalization, so this is intentionally not a runtime loader split.
   splits: [train]
 
 datasets:
   - name: rt1
     root: ${paths.data_root}/rt1
-    ratio: 1.0  
+    ratio: 1.0  # Relative sampling weight in a mixed DataLoader.
     frames_root: ${paths.data_root}/rt1/frames/fractal20220817_data
-    window_mode: contiguous  
-    frame_skip: 2  
+    window_mode: contiguous  # Non-overlapping contiguous windows.
+    frame_skip: 2  # Sample every other source frame for visual pretraining.
     camera_key: image
+    # RT-1 finalization creates the episode-level train/validation split.
     manifest_splits: [train, validation]
     val_ratio: 0.1
+    # Subsample the complete episode list before the deterministic 90/10 split.
+    # Therefore the same rate affects both resulting runtime splits.
     sample_downsample_rate: 1

@@ -1,0 +1,29 @@
+# @package _global_
+
+defaults:
+  - /base
+  - common
+  - _self_
+
+task: linear_probe
+
+data:
+  name: rt1
+  load_mode: lazy
+  split: train
+  seq_len: 16
+  stride: 16
+
+probe:
+  # RT-1 has train/validation only; evaluation uses the validation split.
+  eval_split: validation
+  max_train_pairs: 800
+  max_eval_pairs: 200
+  max_train_windows: null
+  max_eval_windows: null
+  batch_size: 32
+  extraction_batch_size: 1  # GPU batch used to build bounded latent-pair features.
+  epochs: 5000
+  learning_rate: 0.01
+  optimizer: sgd
+  normalize_target: false

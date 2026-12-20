@@ -1,0 +1,27 @@
+# @package _global_
+# Latent-action UMAP visualization.
+
+defaults:
+  - /evaluation/common
+  - _self_
+
+latent_umap:
+  enabled: false
+  sources:
+    - dataset: ssv2
+      split: validation
+  selection:
+    strategy: sampled       # explicit | sampled | all
+    unit: window
+    count: 256
+    every_n: 1
+    items: []
+  max_windows: 512
+  max_points: 50000
+  n_neighbors: 15
+  min_dist: 0.5
+  metric: euclidean
+  standardize: true
+  color_by: transition_index  # visualization label only; not an action class
+  save_latents: false
+  seed: ${seed}

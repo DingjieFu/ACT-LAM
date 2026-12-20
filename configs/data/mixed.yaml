@@ -1,3 +1,5 @@
+# Shared loader settings for one or more finalized datasets.
+
 defaults:
   - common
   - _self_
@@ -5,7 +7,7 @@ defaults:
 datasets:
   - name: ssv2
     root: ${paths.data_root}/ssv2
-    ratio: 1.0  
+    ratio: 1.0  # Relative sampling weight in the mixed batch sampler.
     frames_root: ${paths.data_root}/ssv2/frames
     window_mode: uniform
     train_sample_downsample_rate: 1
@@ -16,16 +18,17 @@ datasets:
     ratio: 1.0
     frames_root: ${paths.data_root}/rt1/frames/fractal20220817_data
     window_mode: contiguous
-    frame_skip: 2 
+    frame_skip: 2  # RT-1 visual windows use every second source frame.
     camera_key: image
     val_ratio: 0.1
+    # Applied to all episodes before the episode-level 90/10 split.
     sample_downsample_rate: 1
   - name: recon
     root: ${paths.data_root}/recon
     ratio: 1.0
     frames_root: ${paths.data_root}/recon/frames
     split_dir: ${paths.data_root}/recon/splits
-    window_mode: recon 
+    window_mode: recon  # Context plus a sampled future goal.
     include_pose: false
     min_dist_cat: 3
     max_dist_cat: 10
@@ -35,6 +38,6 @@ datasets:
     ratio: 1.0
     frames_root: ${paths.data_root}/loopnav/frames
     window_mode: contiguous
-    window_stride: ${data.seq_len}
+    window_stride: ${data.seq_len}  # Non-overlapping run windows.
     split_ratio: 0.8
     manifest_splits: [train, validation]

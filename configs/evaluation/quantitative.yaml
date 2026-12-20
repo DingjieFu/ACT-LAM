@@ -1,0 +1,19 @@
+# @package _global_
+# Quantitative evaluation: split-wide metrics and summaries.
+
+defaults:
+  - /evaluation/common
+  - _self_
+
+evaluation:
+  mode: quantitative
+  task: self_rollout
+
+quantitative:
+  max_samples: null
+  metrics:
+    - state.mse
+    - state.mse_per_step
+    - rgb.psnr
+    - rgb.ssim
+    - rgb.lpips

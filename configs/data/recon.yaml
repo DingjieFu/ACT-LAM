@@ -1,3 +1,5 @@
+# Standalone RECON data selection.
+
 defaults:
   - common
   - _self_
@@ -5,11 +7,12 @@ defaults:
 datasets:
   - name: recon
     root: ${paths.data_root}/recon
-    ratio: 1.0  
+    ratio: 1.0  # Relative sampling weight in a mixed DataLoader.
     frames_root: ${paths.data_root}/recon/frames
     split_dir: ${paths.data_root}/recon/splits
-    window_mode: recon  
+    window_mode: recon  # Context plus a sampled future goal window.
     include_pose: false
+    # RECON uses the official trajectory lists for these manifest splits.
     manifest_splits: [train, validation]
     min_dist_cat: 3
     max_dist_cat: 10

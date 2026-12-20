@@ -1,3 +1,4 @@
+# Shared project defaults. Stage configs should only select components and task.
 defaults:
   - /paths
   - override hydra/job_logging: none
@@ -9,10 +10,12 @@ representation:
   mode: feature
 
 reproducibility:
+  # Keep all stochastic components tied to the global seed above.
   deterministic: true
+  # Warn instead of aborting if a third-party CUDA op has no deterministic kernel.
   warn_only: true
 
 wandb:
   enabled: true
-  project: ACTLAM
+  project: ACT-LAM
   run_name: null

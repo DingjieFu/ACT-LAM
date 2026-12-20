@@ -1,0 +1,35 @@
+# @package _global_
+# Standalone encoder-decoder reconstruction diagnostic.
+
+defaults:
+  - /base
+  - /data: ssv2
+  - /encoder@encoder: dinov2
+  - /decoder@decoder: rae_dinov2
+  - _self_
+
+task: representation_reconstruction
+
+representation:
+  mode: feature
+
+representation_evaluation:
+  dataset: ssv2
+  split: validation
+  max_samples: null
+  batch_size: 8
+  num_workers: 4
+  # Keep reconstruction metrics comparable with LAM and downstream evaluation.
+  precision: fp32
+  device: auto
+  chunk_size: 8
+  output_root: ${paths.experiment_root}/evaluation/representation
+  output_dir: null
+  metrics:
+    - rgb.psnr
+    - rgb.ssim
+    - rgb.lpips
+
+data:
+  preparation:
+    mode: readonly

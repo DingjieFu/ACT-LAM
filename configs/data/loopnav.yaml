@@ -1,3 +1,5 @@
+# Standalone LoopNav data selection.
+
 defaults:
   - common
   - _self_
@@ -5,9 +7,10 @@ defaults:
 datasets:
   - name: loopnav
     root: ${paths.data_root}/loopnav
-    ratio: 1.0  
+    ratio: 1.0  # Relative sampling weight in a mixed DataLoader.
     frames_root: ${paths.data_root}/loopnav/frames
-    window_mode: contiguous  
-    window_stride: ${data.seq_len}
+    window_mode: contiguous  # Contiguous windows over one run.
+    window_stride: ${data.seq_len}  # Non-overlapping windows by default.
     split_ratio: 0.8
+    # Runs are deterministically assigned to train/validation at finalization.
     manifest_splits: [train, validation]

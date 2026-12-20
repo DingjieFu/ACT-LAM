@@ -1,0 +1,37 @@
+# @package _global_
+
+task: null
+
+model:
+  checkpoint: null
+
+data:
+  name: null
+  root: null
+  # Downstream tasks decode only the selected windows by default. Use eager
+  # only for small compatibility/debug runs.
+  load_mode: lazy
+  split: train
+  # Legacy/default window settings for Linear Probe. Visual Planning uses
+  # warmup.window and adaptation.window independently.
+  seq_len: 16
+  stride: 16
+  action_offset: 0
+  max_trajectories: null
+  max_windows: null
+
+runtime:
+  device: auto
+  precision: fp32  # fp32 | bf16 | fp16; applied to encoder, LAM and adaptation.
+
+output:
+  # The Python entrypoint resolves task-specific children under the source LAM.
+  root: ${paths.experiment_root}
+  dir: null
+  # Optional basename for the child artifact directory. When unset, the
+  # downstream runner keeps its task/dataset/timestamp default.
+  run_name: null
+
+cache:
+  enabled: true
+  root: ${paths.experiment_root}/downstream_cache

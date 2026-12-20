@@ -1,16 +1,18 @@
-seq_len: 16                
-mode: pretraining          
-window_mode: contiguous    
-frame_skip: 1              
-window_stride: null        
-image_size: 256            
-batch_size: 4              
-val_batch_size: 4          
-num_workers: 4             
-pin_memory: true           
+# Defaults shared by all pretraining data presets.
+
+seq_len: 16                 # Frames returned in one visual window.
+mode: pretraining           # pretraining skips true actions; downstream loads them.
+window_mode: contiguous     # Fallback sampler: contiguous | uniform | recon.
+frame_skip: 1               # Spacing between source frames; RT-1 overrides to 2.
+window_stride: null         # Window-start stride; null lets the dataset sampler decide.
+image_size: 256             # Spatial size after lazy RGB decoding.
+batch_size: 4               # Local batch size consumed by each DataLoader rank.
+val_batch_size: 4           # Local validation batch size per rank.
+num_workers: 4              # DataLoader worker processes.
+pin_memory: true            # Pin CPU batches before asynchronous GPU transfer.
 
 preparation:
-  mode: readonly 
+  mode: readonly  # Runtime is read-only; run the data preparation CLI explicitly first.
   accept_license: true
   workers: 8
   max_episodes: null

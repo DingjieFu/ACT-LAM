@@ -1,0 +1,10 @@
+_target_: vp2.models.act_lam_remote.ACTLAMRemoteModel
+checkpoint: ???
+python: ${oc.env:ACT_LAM_PYTHON,python}
+code_root: ${oc.env:ACT_LAM_ROOT,.}
+precision: fp32
+model_batch_size: 8
+n_past: 2
+device: cuda
+planning_modalities:
+  - rgb
